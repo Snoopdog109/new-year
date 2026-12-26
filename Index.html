@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A note for 2027</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5efe6;
+      color: #2c2623;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Georgia, serif;
+      padding: 24px;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .card {
+      max-width: 400px;
+      width: 100%;
+      background: #fffdf9;
+      padding: 40px 28px;
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(44, 38, 35, 0.08);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    .hidden { display: none; }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8c7b70;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+    p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #4a403a;
+      margin-bottom: 18px;
+    }
+    .signoff {
+      margin-top: 24px;
+      font-style: italic;
+      color: #7a6a60;
+    }
+    #openBtn {
+      margin-top: 8px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      background: #2c2623;
+      color: #fffdf9;
+      font-size: 15px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    #openBtn:active { transform: scale(0.96); opacity: 0.9; }
+    .fade-in {
+      animation: fadeIn 0.9s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sealed View -->
+  <div class="card" id="sealed">
+    <div class="eyebrow">For [Her Name]</div>
+    <h1>A small note for 2027</h1>
+    <button id="openBtn">Tap to open</button>
+  </div>
+
+  <!-- Opened Note -->
+  <div class="card hidden" id="opened">
+    <div class="eyebrow">Happy New Year</div>
+    <h1>Here’s to 2027, [Her Name].</h1>
+    <p>
+      It’s funny how someone you’ve never actually met in person can still become
+      one of your favorite people to talk to.
+    </p>
+    <p>
+      For all the random conversations across miles this year—thank you for being
+      so easy to talk to. Wishing you calm mornings, good days, and maybe this is
+      the year our paths finally cross over a real cup of coffee.
+    </p>
+    <div class="signoff">— Dev</div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const sealed = document.getElementById("sealed");
+    const opened = document.getElementById("opened");
+
+    openBtn.addEventListener("click", () => {
+      sealed.classList.add("hidden");
+      opened.classList.remove("hidden");
+      opened.classList.add("fade-in");
+    });
+  </script>
+
+</body>
+</html>
